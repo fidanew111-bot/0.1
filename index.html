@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bricky - Bouw je favoriete characters</title>
+    <link href="templatemo-nexus-style.css" rel="stylesheet">
+    <style>
+        /* ===== BRICKY WEBSHOP EXTRA STYLES ===== */
+
+        /* Cart icon in nav */
+        .nav-cart {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            color: var(--primary-cyan);
+            font-size: 0.85rem;
+            letter-spacing: 0.05em;
+            border: 1px solid var(--primary-cyan);
+            padding: 6px 14px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        .nav-cart:hover {
+            background: rgba(0,255,255,0.1);
+            box-shadow: 0 0 15px rgba(0,255,255,0.3);
+        }
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--primary-pink);
+            color: #fff;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 0.65rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        /* Hero adjustments */
+        .hero-subtitle {
+            max-width: 560px;
+        }
+
+        /* Category filter bar */
+        .category-bar {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 3rem;
+        }
+        .cat-btn {
+            padding: 8px 20px;
+            border: 1px solid var(--border-color);
+            background: var(--card-bg);
+            color: var(--text-secondary);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            letter-spacing: 0.08em;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+        }
+        .cat-btn:hover, .cat-btn.active {
+            border-color: var(--primary-cyan);
+            color: var(--primary-cyan);
+            background: rgba(0,255,255,0.08);
+            box-shadow: 0 0 12px rgba(0,255,255,0.2);
+        }
+
+        /* Product grid */
+        .shop-section {
+            padding: 80px 0;
+        }
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 24px;
+        }
+        .product-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        .product-card:hover {
+            border-color: var(--primary-cyan);
+            box-shadow: 0 0 24px rgba(0,255,255,0.15), 0 8px 32px rgba(0,0,0,0.3);
+            transform: translateY(-4px);
+        }
+        .product-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            padding: 3px 10px;
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            border-radius: 3px;
+            z-index: 2;
+            text-transform: uppercase;
+        }
+        .badge-new { background: var(--primary-cyan); color: #000; }
+        .badge-hot { background: var(--primary-pink); color: #fff; }
+        .badge-sale { background: var(--secondary-amber); color: #000; }
+
+        .product-img-wrap {
+            width: 100%;
+            aspect-ratio: 1/1;
+            background: rgba(255,255,255,0.03);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            border-bottom: 1px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+        }
+        .product-img-wrap::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 50% 50%, rgba(0,255,255,0.05) 0%, transparent 70%);
+        }
+        .product-info {
+            padding: 16px;
+        }
+        .product-series {
+            font-size: 0.65rem;
+            color: var(--primary-cyan);
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+        .product-name {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 6px;
+        }
+        .product-meta {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+        }
+        .product-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .product-price {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--primary-cyan);
+        }
+        .product-price .old-price {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            text-decoration: line-through;
+            margin-right: 6px;
+        }
+        .add-to-cart {
+            padding: 7px 14px;
+            background: transparent;
+            border: 1px solid var(--primary-cyan);
+            color: var(--primary-cyan);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            letter-spacing: 0.08em;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+        }
+        .add-to-cart:hover {
+            background: var(--primary-cyan);
+            color: #000;
+            box-shadow: 0 0 12px rgba(0,255,255,0.4);
+        }
+
+        /* Why Bricky section */
+        .why-section {
+            padding: 80px 0;
+            border-top: 1px solid var(--border-color);
+        }
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 32px;
+            margin-top: 3rem;
+        }
+        .why-item {
+            text-align: center;
+            padding: 24px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--card-bg);
+            transition: all 0.3s ease;
+        }
+        .why-item:hover {
+            border-color: var(--primary-pink);
+            box-shadow: 0 0 20px rgba(255,0,255,0.12);
+        }
+        .why-icon { font-size: 2.2rem; margin-bottom: 12px; }
+        .why-title {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 6px;
+            letter-spacing: 0.05em;
+        }
+        .why-desc { font-size: 0.8rem; color: var(--text-secondary); line-height: 1.6; }
+
+        /* Newsletter bar */
+        .newsletter-bar {
+            padding: 60px 0;
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+            text-align: center;
+        }
+        .newsletter-bar h3 {
+            font-size: 1.4rem;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+        }
+        .newsletter-bar p {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+        }
+        .newsletter-form {
+            display: flex;
+            gap: 12px;
+            max-width: 460px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .newsletter-form input {
+            flex: 1;
+            min-width: 220px;
+            padding: 12px 16px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            border-radius: 4px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        .newsletter-form input:focus { border-color: var(--primary-cyan); }
+        .newsletter-form button {
+            padding: 12px 24px;
+            background: linear-gradient(135deg, var(--primary-cyan), var(--primary-purple));
+            border: none;
+            color: #fff;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            cursor: pointer;
+            border-radius: 4px;
+            text-transform: uppercase;
+            transition: opacity 0.3s;
+        }
+        .newsletter-form button:hover { opacity: 0.85; }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .products-grid { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px; }
+        }
+    </style>
+</head>
+<body id="top">
+    <!-- Background Effects (unchanged) -->
+    <div class="cyber-bg">
+        <div class="cyber-gradient"></div>
+        <div class="matrix-rain" id="matrixRain"></div>
+    </div>
+    <div class="particles" id="particlesContainer"></div>
+    <div class="data-streams" id="dataStreams"></div>
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+    <div class="grid-overlay">
+        <div class="grid-lines"></div>
+        <div class="grid-glow"></div>
+    </div>
+    <div class="scanlines"></div>
+    <div class="noise-overlay"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="#top" class="logo">Bricky</a>
+            <ul class="nav-links">
+                <li><a href="#shop">Shop</a></li>
+                <li><a href="#series">Series</a></li>
+                <li><a href="#stats">Stats</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="nav-bottom" style="display:flex;gap:12px;align-items:center;">
+                <a href="#shop" class="nav-cart" id="cartBtn">
+                    🧱 Winkelwagen
+                    <span class="cart-badge" id="cartCount">0</span>
+                </a>
+            </div>
+            <button class="mobile-menu-button" id="mobileMenuBtn">
+                <div class="hamburger"><span></span><span></span><span></span></div>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay"></div>
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-header">
+            <a href="#top" class="mobile-menu-logo">Bricky</a>
+            <button class="mobile-menu-close" id="mobileMenuClose">✕</button>
+        </div>
+        <div class="mobile-menu-cta">
+            <a href="#shop" class="cyber-button">Shop Nu</a>
+        </div>
+        <nav class="mobile-menu-nav">
+            <ul>
+                <li><a href="#shop">Shop</a></li>
+                <li><a href="#series">Series</a></li>
+                <li><a href="#stats">Stats</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <h1 class="hero-title">
+                <span class="hero-nexus">BOUW</span><span class="hero-flow">JE HELD</span>
+            </h1>
+            <p class="hero-subtitle">Premium bouwfiguren van je favoriete characters. Van Dragon Ball Z tot Pokémon — bouw ze stuk voor stuk, of verzamel ze allemaal.</p>
+            <div class="hero-buttons">
+                <a href="#shop" class="btn-primary">Shop Nu</a>
+                <a href="#series" class="btn-secondary">Bekijk Series</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats fade-up" id="stats">
+        <div class="stats-container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <span class="stat-number">120+</span>
+                    <span class="stat-label">Unieke Figures</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">8</span>
+                    <span class="stat-label">Series</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">4.9★</span>
+                    <span class="stat-label">Gemiddelde Review</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">3500+</span>
+                    <span class="stat-label">Tevreden Bouwers</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shop Section -->
+    <section class="shop-section fade-up" id="shop">
+        <div class="features-container">
+            <div class="section-header">
+                <h2 class="section-title">De Collectie</h2>
+                <p class="section-subtitle">Kies je serie en bouw je favoriete character</p>
+            </div>
+
+            <!-- Category Filter -->
+            <div class="category-bar" id="series">
+                <button class="cat-btn active" data-filter="all">Alles</button>
+                <button class="cat-btn" data-filter="dbz">Dragon Ball Z</button>
+                <button class="cat-btn" data-filter="pokemon">Pokémon</button>
+                <button class="cat-btn" data-filter="spongebob">Spongebob</button>
+                <button class="cat-btn" data-filter="naruto">Naruto</button>
+            </div>
+
+            <!-- Products Grid -->
+            <div class="products-grid" id="productsGrid">
+
+                <!-- DBZ -->
+                <div class="product-card" data-series="dbz">
+                    <span class="product-badge badge-hot">HOT</span>
+                    <div class="product-img-wrap">🐉</div>
+                    <div class="product-info">
+                        <div class="product-series">Dragon Ball Z</div>
+                        <div class="product-name">Super Saiyan Goku</div>
+                        <div class="product-meta">850 onderdelen · Moeilijkheidsgraad: ★★★★☆</div>
+                        <div class="product-footer">
+                            <div class="product-price">€ 34,99</div>
+                            <button class="add-to-cart" onclick="addToCart(this)">+ Toevoegen</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-series="dbz">
+                    <div class="product-img-wrap">⚡</div>
+                    <div class="product-info">
+                        <div class="product-series">Dragon Ball Z</div>
+                        <div class="product-name">Vegeta - Prince of Saiyans</div>
+                        <div class="product-meta">720 onderdelen · Moeilijkheidsgraad: ★★★☆☆</div>
+                        <div class="product-footer">
+                            <div class="product-price">€ 29,99</div>
+                            <button class="add-to-cart" onclick="addToCart(this)">+ Toevoegen</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-series="dbz">
+                    <span class="product-badge badge-new">NIEUW</span>
+                    <div class="product-img-wrap">👾</div>
+                    <div class="product-info">
+                        <div class="product-series">Dragon Ball Z</div>
+                        <div class="product-name">Frieza - Final Form</div>
+                        <div class="product-meta">1.100 onderdelen · Moeilijkheidsgraad: ★★★★★</div>
+                        <div class="product-footer">
+                            <div class="product-price">€ 44,99</div>
+                            <button class="add-to-cart" onclick="addToCart(this)">+ Toevoegen</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pokémon -->
+                <div class="product-card" data-series="pokemon">
+                    <span class="product-badge badge-hot">HOT</span>
+                    <div class="product-img-wrap">⚡</div>
+                    <div class="product-info">
+                        <div class="product-series">Pokémon</div>
+                        <div class="product-name">Pikachu - Classic</div>
+                        <div class="product-meta">380 onderdelen · Moeilijkheidsgraad: ★★☆☆☆</div>
+                        <div class="product-footer">
+                            <div class="product-price">€ 19,99</div>
+                            <button class="add-to-cart" onclick="addToCart(this)">+ Toevoegen</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-series="pokemon">
+                    <span class="product-badge badge-sale">SALE</span>
+                    <div class="product-img-wrap">🔥</div>
+                    <div class="product-info">
+                        <div class="product-series">Pokémon</div>
+                        <div class="product-name">Charizard - Mega Evolution</div>
+                        <div class="product-meta">1.250 onderdelen · Moeilijkheidsgraad: ★★★★★</div>
+                        <div class="product-footer">
+                            <div class="product-price">
+                                <span class="old-price">€ 54,99</span>€ 44,99
+                            </div>
+                            <button class="add-to-cart" onclick="addToCart(this)">+ Toevoegen</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-series="pokemon">
+                    <span class="product-badge badge-new">NIEUW</span>
+                    <div class="product-img-wrap">💎</div>
+                    <div class="product-info">
+                        <div class="product-series">Pokémon</div>
+                        <div class="product-name">Mewtwo - Legendary</div>
+                        <div class="product-meta">960 onderdelen · Moeilijkheidsgraad: ★★★★☆</div>
+                        <div class="product-footer">
+                            <div class="product-price">€ 39,99</div>
+                            <button class="add-to-cart" onclick="addToCart(this)">+ Toevoegen</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Spongebob -->
+                <div class="product-card" data-series="spongebob">
+                    <div class="product-img-wrap">🧽</div>
+                    <div class="product-info">
+                        <div class="product-series">Spongebob</div>
+                        <div class="product-name">SpongeBob SquarePants</div>
+                        <div class="product-meta">540 onderdelen · Moeilijkheidsgraad: ★★★☆☆</div>
+                        <div class="product-footer">
+                            <div class="product-price">€ 24,99</div>
+                            <button class="add-to-cart" onclick="addToCart(this)">+ Toevoegen</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-series="spongebob">
+                    <span class="product-badge badge-hot">HOT</span>
+                    <div class="product-img-wrap">⭐</div>
+                    <div class="product-info">
+                        <div class="product-series">Spongebob</div>
+                        <div class="product-name">Patrick Star</div>
+                        <div class="product-meta">420 onderdelen · Moeilijkheidsgraad: ★★☆☆☆</div>
+                        <div class="product-footer">
+                            <div class="product-price">€ 21,99</div>
+                            <button class="add-to-cart" onclick="addToCart(this)">+ Toevoegen</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-series="spongebob">
+                    <div class="product-img-wrap">🦑</div>
+                    <div class="product-info">
+                        <div class="product-series">Spongebob</div>
+                        <div class="product-name">Squidward Tentacles</div>
+                        <div class="product-meta">610 onderdelen · Moeilijkheidsgraad: ★★★☆☆</div>
+                        <div class="product-footer">
+                            <div class="product-price">€ 26,99</div>
+                            <button class="add-to-cart" onclick="addToCart(this)">+ Toevoegen</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Naruto -->
+                <div class="product-card" data-series="naruto">
+                    <span class="product-badge badge-new">NIEUW</span>
+                    <div class="product-img-wrap">🍥</div>
+                    <div class="product-info">
+                        <div class="product-series">Naruto</div>
+                        <div class="product-name">Naruto Uzumaki - Sage Mode</div>
+                        <div class="product-meta">890 onderdelen · Moeilijkheidsgraad: ★★★★☆</div>
+                        <div class="product-footer">
+                            <div class="product-price">€ 36,99</div>
+                            <button class="add-to-cart" onclick="addToCart(this)">+ Toevoegen</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-series="naruto">
+                    <div class="product-img-wrap">🌀</div>
+                    <div class="product-info">
+                        <div class="product-series">Naruto</div>
+                        <div class="product-name">Sasuke Uchiha</div>
+                        <div class="product-meta">760 onderdelen · Moeilijkheidsgraad: ★★★☆☆</div>
+                        <div class="product-footer">
+                            <div class="product-price">€ 31,99</div>
+                            <button class="add-to-cart" onclick="addToCart(this)">+ Toevoegen</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-series="naruto">
+                    <span class="product-badge badge-hot">HOT</span>
+                    <div class="product-img-wrap">🎭</div>
+                    <div class="product-info">
+                        <div class="product-series">Naruto</div>
+                        <div class="product-name">Kakashi Hatake</div>
+                        <div class="product-meta">680 onderdelen · Moeilijkheidsgraad: ★★★☆☆</div>
+                        <div class="product-footer">
+                            <div class="product-price">€ 28,99</div>
+                            <button class="add-to-cart" onclick="addToCart(this)">+ Toevoegen</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Bricky -->
+    <section class="why-section fade-up">
+        <div class="features-container">
+            <div class="section-header">
+                <h2 class="section-title">Waarom Bricky?</h2>
+                <p class="section-subtitle">Meer dan alleen bouwstenen</p>
+            </div>
+            <div class="why-grid">
+                <div class="why-item">
+                    <div class="why-icon">🧱</div>
+                    <div class="why-title">Premium Kwaliteit</div>
+                    <div class="why-desc">Elke steen is precies gesneden voor een perfecte pasvorm. Geen losse onderdelen, nooit.</div>
+                </div>
+                <div class="why-item">
+                    <div class="why-icon">📦</div>
+                    <div class="why-title">Gratis Verzending</div>
+                    <div class="why-desc">Gratis verzending op bestellingen boven €30. Snel geleverd, veilig verpakt.</div>
+                </div>
+                <div class="why-item">
+                    <div class="why-icon">🎨</div>
+                    <div class="why-title">Officieel Gelicenseerd</div>
+                    <div class="why-desc">Al onze figures zijn officieel gelicenseerd en trouw aan het originele design.</div>
+                </div>
+                <div class="why-item">
+                    <div class="why-icon">🔄</div>
+                    <div class="why-title">30 Dagen Retour</div>
+                    <div class="why-desc">Niet tevreden? Geen probleem. Retourneer binnen 30 dagen, geen vragen gesteld.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter-bar fade-up">
+        <div class="features-container">
+            <h3>Blijf op de hoogte van nieuwe releases</h3>
+            <p>Meld je aan en ontvang 10% korting op je eerste bestelling</p>
+            <div class="newsletter-form">
+                <input type="email" placeholder="jouw@email.nl">
+                <button>Aanmelden</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact fade-up" id="contact">
+        <div class="contact-container">
+            <div class="section-header">
+                <h2 class="section-title">Neem Contact Op</h2>
+                <p class="section-subtitle">Vragen over een bestelling, samenwerking of andere zaken?</p>
+            </div>
+            <div class="contact-form-wrapper">
+                <div class="contact-form">
+                    <div class="form-group">
+                        <label for="name">Naam</label>
+                        <input type="text" id="name" name="name" placeholder="Jouw naam" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">E-mailadres</label>
+                        <input type="email" id="email" name="email" placeholder="jouw@email.nl" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Bericht</label>
+                        <textarea id="message" name="message" rows="5" placeholder="Stel je vraag of laat een berichtje achter..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary btn-submit">Verstuur Bericht</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="#">Privacybeleid</a>
+                <span class="footer-separator">•</span>
+                <a href="#">Algemene Voorwaarden</a>
+                <span class="footer-separator">•</span>
+                <a href="#">Verzending & Retour</a>
+                <span class="footer-separator">•</span>
+                <a href="#contact">Contact</a>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Bricky — Bouw je favoriete characters.</p>
+                <p class="footer-credit">Powered by <a href="https://templatemo.com" target="_blank" rel="noopener nofollow">TemplateMo</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="templatemo-nexus-scripts.js"></script>
+    <script>
+        // Cart functionality
+        let cartCount = 0;
+        function addToCart(btn) {
+            cartCount++;
+            document.getElementById('cartCount').textContent = cartCount;
+            const orig = btn.textContent;
+            btn.textContent = '✓ Toegevoegd!';
+            btn.style.background = 'var(--primary-cyan)';
+            btn.style.color = '#000';
+            setTimeout(() => {
+                btn.textContent = orig;
+                btn.style.background = '';
+                btn.style.color = '';
+            }, 1500);
+        }
+
+        // Category filter
+        document.querySelectorAll('.cat-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const filter = btn.dataset.filter;
+                document.querySelectorAll('.product-card').forEach(card => {
+                    if (filter === 'all' || card.dataset.series === filter) {
+                        card.style.display = '';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Update cyber texts for Bricky theme
+        const cyberTexts = ['BOUW JOUW HELD', 'NIEUWE RELEASE GELADEN', 'COLLECTIE GESYNCHRONISEERD', 'GRATIS VERZENDING ACTIEF'];
+    </script>
+</body>
+</html>
